@@ -11,3 +11,5 @@ In additon to available collectors shipped for the project, you can define your 
 
 
 For a walk-thru on how to do this, see [Creating Custom Collectors](https://github.com/Microsoft/DiagManager/wiki/Creating-Custom-Collectors)
+
+[[/Images/customcollector.png]]
