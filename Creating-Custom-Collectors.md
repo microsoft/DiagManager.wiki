@@ -1,6 +1,6 @@
 ## Creating Custom Collectors
 
-At times, you need to create you own [custom collectors](http://diagmanager.codeplex.com/wikipage?title=Custom%20Collector) for use.  Here are a couple of walk-thrus that allow you to create your own custom collectors.
+At times, you need to create you own [custom collectors](https://github.com/Microsoft/DiagManager/wiki/Customer-Collector) for use.  Here are a couple of walk-thrus that allow you to create your own custom collectors.
 
 **Creating a TSQL Script collector.**
 
