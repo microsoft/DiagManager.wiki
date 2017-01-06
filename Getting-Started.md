@@ -4,4 +4,4 @@
 2. [Creating a pssdiag package](https://github.com/Microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
 3. [Running Pssdiag an SQL Server instance](Running PSSDiag)
 4. [Running pssdiag on a cluster](Running Pssdiag on a Cluster)
-5. [Creating your own custom collectors](Custom collectors)
+5. [Creating your own custom collectors](Custom collector)
