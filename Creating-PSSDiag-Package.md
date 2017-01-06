@@ -4,27 +4,30 @@ Creating a pssdiag package means that you use the Pssdiag/SqlDiag manager to con
 
 1. Select a SQL Server version
 2. Select platform (x86, x64 or IA64)
+3. Choose one or more Scenarios
 3. Optional customization such as choosing custom collectors, perfmon counters or traces. By default, what was chosen is sufficient for most common needs
-4. Choose where to save your cab file
+4. Choose where to save your zip file
 
-### **Walk-thru: Creating a pssdiag package for 64 bit (x64) SQL Server 2008 R2**
+### **Walk-thru**
 
 **Step 1 Launch pssdiag configuration manager**
-click: Start --&gt; All Programs --&gt; Pssdiag --&gt; &quot;Pssdiag Configuration Manager&quot;
-**Step 2 Choose SQL Server version**
-Click on &quot;SQL Server 2008&quot; tab (this is default). See red circle in the screenshot below.
-[[/Images/sqlversion.png]]
+double click DiagManager.exe
 
 **Step 3 Choose platform**
-Click on the &quot;AMD 64&quot; icon on the left. See the red cicrle in the screenshot below
-[[/Images/selectplatform.png]]
 
-**Step 4 Enter Server and instance name**
-If you are on a standard (non-cluster) server, you don&#39;t have to change &quot;Machine Name&quot; or &quot;Instance Name&quot;. Leaving it default will allow collecting data for all SQL Server instances from the machine where you run the package. Optionally, you can enter the target machine name and SQL Server instance name (if it&#39;s default instance, use &quot;mssqlserver&quot;) if you just want to collect data for a specific instance.
-But for a clustered SQL Server, you must enter &quot;Machine Name&quot; and &quot;Instance Name&quot;. See [running pssdiag on a cluster](http://diagmanager.codeplex.com/wikipage?title=RunningCluster&amp;referringTitle=Creating%20Pssdiag%20Packag) for additonal instructions.
+enter your server name and instance name.  for default instance, use mssqlserver
+choose platform and version of sql server
+
+[[/Images/SelectNamePlatVersion.png]]
+
+**Step 4 choose one or more scenarios**
+Note that scenarios will appear and disappear when you choose different versions of SQL Server because some scenarios are not applicable to the version you choose.  For example In-Memory OLTP scenario is only applicable to SQL Server 2014 or above
+[[/images/select_scenarios.png]]
 
 **Step 5 (optional) customize.**
 You can select or deselect perfmon counters, traces or custom diagnostics. This step is not required as most commonly used diagnostics are already selected for you.
+[[/images/select_trace_perfmon_customdiag.png]]
+
 
 **Step 6 Save package**
 Click on Save button at top left. A diaglog will prompt you where you should save your package
