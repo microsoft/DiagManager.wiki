@@ -14,7 +14,8 @@ This version support SQL Server 2016 as well previous versions
   - .NET framework 2.0 and 4.5 installed
 2. Data collection
   - The collector can only run on a machine that has SQL Server with targeted version (either client tools only or full version) installed
-
+### Installation
+Download it from release tab or [Click here[(https://github.com/Microsoft/DiagManager/files/690279/DiagManager13.0.1600.32.zip) to download.  Source files are also included in the release tab.
 #### **Training Videos**
 
 1. [Downloading and Installing Diag Manager](http://youtu.be/y15KV8rxPN8)
