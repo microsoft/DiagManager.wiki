@@ -19,10 +19,6 @@ This version support SQL Server 2016 as well previous versions
 Download it from release tab or [Click here](https://github.com/Microsoft/DiagManager/files/690279/DiagManager13.0.1600.32.zip) to download.  Source files are also included in the release tab.
 ### **How to use DiagManager**
 [See wiki](https://github.com/Microsoft/DiagManager/wiki/How-To-Use-DiagManager)
-### **Training Videos**
-1. [Running pssdiag package](http://youtu.be/uF1yJYLcQTU)
-2. [PSSDIAG performance considerations](http://youtu.be/zW6sZJERuhY)
-
 ## How it works
 This tool lets you customize what you want to collect and then let you create a data collection package. You extract the package and run SQLdiag data collector engine on the SQL Server you are troubleshooting.
 
