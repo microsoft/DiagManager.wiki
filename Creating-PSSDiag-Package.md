@@ -10,28 +10,25 @@ Creating a pssdiag package means that you use the Pssdiag/SqlDiag manager to con
 
 ### **Walk-thru**
 
-**Step 1 Launch pssdiag configuration manager**
+#### **Launch pssdiag configuration manager**
 double click DiagManager.exe
 
-**Step 3 Choose platform**
+#### **Enter server information**
 
-enter your server name and instance name.  for default instance, use mssqlserver
+Enter your server name and instance name.  for default instance, use mssqlserver
 choose platform and version of sql server
-
 [[/Images/SelectNamePlatVersion.png]]
 
-**Step 4 choose one or more scenarios**
+#### **Choose one or more scenarios**
 Note that scenarios will appear and disappear when you choose different versions of SQL Server because some scenarios are not applicable to the version you choose.  For example In-Memory OLTP scenario is only applicable to SQL Server 2014 or above
 [[/Images/select_scenarios.png]]
 
-**Step 5 (optional) customize.**
+#### **(optional) customize.**
 You can select or deselect perfmon counters, traces or custom diagnostics. This step is not required as most commonly used diagnostics are already selected for you.
 [[/Images/select_trace_perfmon_customdiag.png]]
-
-
-**Step 6 Save package**
+#### **Save package**
 Click on Save button at top left. A diaglog will prompt you where you should save your package
 [[/Images/save_package.png]]
 
-**Step 9 Running the package**
+#### **Running the package**
 Now you can ship this .zip file to be extracted on the machine which has the SQL Server instance installed from which you want to capture data. See [Running Pssdiag](Running Pssdiag) for more information.
