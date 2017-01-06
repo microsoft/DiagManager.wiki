@@ -37,11 +37,10 @@ This tool lets you customize what you want to collect and then let you create a 
 
 ## Common Tasks
 
-1. [Step-by-step tasks](http://diagmanager.codeplex.com/wikipage?title=Step%20by%20Step%20tasks):  This page tells you how to use the tool including installation, configuration and running the tool
-2. [Collecting Data for SQL Nexus](http://diagmanager.codeplex.com/wikipage?title=Collecting%20Data%20for%20SQL%20Nexus).
-3. [Customization guide](http://diagmanager.codeplex.com/wikipage?title=Creating%20Custom%20Collectors):  This page tells you how you can create you own custom collector to use in addition to default collectors shipped.
+1. [Gettting Started](https://github.com/Microsoft/DiagManager/wiki/Getting-Started):  This page tells you how to use the tool including installation, configuration and running the tool
+2. [Customization guide](http://diagmanager.codeplex.com/wikipage?title=Creating%20Custom%20Collectors):  This page tells you how you can create you own custom collector to use in addition to default collectors shipped.
 4. [Frequently Asked Questions (FAQ](http://diagmanager.codeplex.com/wikipage?title=FAQ)):  This page will answer most commonly asked questions.
-5. [Common Issues](http://diagmanager.codeplex.com/wikipage?title=COMMON_ISSUES):  this page will document most commonly encoutered issues and errors
+5. [Common Issues](https://github.com/Microsoft/DiagManager/wiki/Known-Issues):  this page will document most commonly encoutered issues and errors
 
 
 
