@@ -34,4 +34,4 @@ Click on Save button at top left. A diaglog will prompt you where you should sav
 [[/Images/save_package.png]]
 
 **Step 9 Running the package**
-Now you can ship this .zip file to be extracted on the machine which has the SQL Server instance installed from which you want to capture data. See [RunningPssdiag](http://diagmanager.codeplex.com/wikipage?title=Running%20Pssdiag&amp;referringTitle=Creating%20Pssdiag%20Packag) for more information.
+Now you can ship this .zip file to be extracted on the machine which has the SQL Server instance installed from which you want to capture data. See [Running Pssdiag](Running Pssdiag) for more information.
