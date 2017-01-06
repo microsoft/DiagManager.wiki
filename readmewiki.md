@@ -10,8 +10,8 @@ This version support SQL Server 2016 as well previous versions
 
 #### **Requirements**
 1. Diag Manager requirements
-  - Windows 7 or above (32 or 64 bit)
-  - .NET framework 2.0 and 4.5 installed
+  - Windows 7 or Windows 10 (32 or 64 bit)
+  - .NET 4.5 
 2. Data collection
   - The collector can only run on a machine that has SQL Server with targeted version (either client tools only or full version) installed
 
@@ -21,6 +21,8 @@ Download it from release tab or [Click here](https://github.com/Microsoft/DiagMa
 [See getting started wiki](https://github.com/Microsoft/DiagManager/wiki/Getting-Started)
 ## How it works
 This tool lets you customize what you want to collect and then let you create a data collection package. You extract the package and run SQLdiag data collector engine on the SQL Server you are troubleshooting.
+### **Known Issues**
+[see known issues wiki](Known Issues)
 
 ## Feature Highlights
 
