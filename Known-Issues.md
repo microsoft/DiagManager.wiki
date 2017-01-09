@@ -1,2 +1,2 @@
 # Known Issues
-1. Currently DiagManager defaults collecting XEvent.  But public release of RML Utilities doesn't process Xevent yet.  In order for SQL Nexus which uses RML Utilties, you need to choose profiler trace for now.
+1. Currently DiagManager defaults collecting XEvent.  But public release of RML Utilities doesn't process Xevent yet or 2016 traces.  In order for SQL Nexus which uses RML Utilties, you need to choose profiler trace for now. 
