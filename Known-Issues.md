@@ -1,2 +1,4 @@
 # Known Issues
 1. Currently DiagManager defaults collecting XEvent.  But public release of RML Utilities doesn't process Xevent yet or SQL 2016 profile trace files.  You can capture XEvents for SQL 2016 and use SSMS to do limited aggregation on queries using [Advanced Viewing of Target Data from Extended Events in SQL Server](https://msdn.microsoft.com/en-us/library/mt752502.aspx)
+
+2. I receive error "Unable to find SQL Server client tools such as sqldiag.exe from this machine.  Data collection will fail".   If you configure pssdiag for the wrong version, you will receive this error.  for example, you configure pssdiag for SQL 2012 but the server only has SQL 2016 installed.
