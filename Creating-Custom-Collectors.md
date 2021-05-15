@@ -9,20 +9,35 @@ At times, you need to create you own [custom collector](https://github.com/Micro
 3. Copy and Paste the CustomGroup with name "SQL Server Perf Stats" and paste it right below it
 
 4. Now modify the new CustomGroup by changing the name and removing the top 3 of the custom tasks. The bottom custom task with name "Top CPU Query Show Plan XML" will remain
+
+
 5. Let's create a Custom Group named NetworkInfo with a custom Task named PingRequests, which will be a utility executing the PingTest.cmd
 	
-	<CustomGroup name="NetworkInfo" enabled="true">
-	   <CustomTask enabled="true" groupname="NetworkInfo" taskname="PingRequests" type="Utility" point="shutdown" wait="Yes" cmd="PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1" pollinginterval="0" />
-	</CustomGroup>
+       <CustomGroup name="NetworkInfo" enabled="true">
+         <CustomTask enabled="true" groupname="NetworkInfo" taskname="PingRequests" type="Utility" point="shutdown" wait="Yes" cmd="PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1" pollinginterval="0" />`
+       </CustomGroup>`
 	
    The command (cmd) may seem a bit cryptic:
 	
-    `PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1`
+       PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1
 	
    It means this where %output_name% is the \output folder:
 	
-    `PingTest.cmd >"%output_name%.TXT" 2>&1`
-	
+       PingTest.cmd >"%output_name%.TXT" 2>&1
+
+   Now your groups will look like this:	
+
+            <CustomGroup name="SQL Server Perf Stats" enabled="false">
+              <CustomTask enabled="true" groupname="SQL Server Perf Stats" taskname="Perf Stats " type="TSQL_Script" point="Startup" wait="No" cmd="SQL Server Perf Stats.sql" pollinginterval="0" />
+              <CustomTask enabled="true" groupname="SQL Server Perf Stats" taskname="Perf Stats Snapshot" type="TSQL_Script" point="Startup" wait="OnlyOnShutdown" cmd="SQL Server Perf Stats Snapshot.sql" pollinginterval="0" />
+              <CustomTask enabled="true" groupname="SQL Server Perf Stats" taskname="Perf Stats Snapshot" type="TSQL_Script" point="shutdown" wait="OnlyOnShutdown" cmd="SQL Server Perf Stats Snapshot.sql" pollinginterval="0" />
+              <CustomTask enabled="true" groupname="SQL Server Perf Stats" taskname="Top CPU Query Show Plan XML" type="Utility" point="shutdown" wait="Yes" cmd="TopCPUQueryShowPlanXML.bat 5 %output_name% %server_instance%" pollinginterval="0" />
+            </CustomGroup>
+            <CustomGroup name="NetworkInfo" enabled="true">
+              <CustomTask enabled="true" groupname="NetworkInfo" taskname="PingRequests" type="Utility" point="shutdown" wait="Yes" cmd="PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1" pollinginterval="0" />
+            </CustomGroup>
+
+
 6. Save the pssdiag.xml
 7. Create a **PingTest.cmd** file in the \pssd folder and type the following command:
 
