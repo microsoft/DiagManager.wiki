@@ -96,6 +96,7 @@ At times, you need to create you own [custom collector](https://github.com/Micro
 	`2021/05/15 04:23:55.58 servername\* SQL Server Perf Stats: Top CPU Query Show Plan XML`
 
 	`2021/05/15 04:23:57.31 servername\* NetworkInfo: PingRequests`
+
 	`2021/05/15 04:23:57.31 servername\* NetworkInfo: SQLServerName`
 
 14. Review the output folder. You will see this file. Examine its output.
