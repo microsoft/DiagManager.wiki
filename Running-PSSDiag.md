@@ -19,6 +19,7 @@
 
 ## More Information
 
-pssdiag.cmd executes a collector called SQLDIAG.EXE which also ships with SQL Server. For more advanced scenarios on how to run PSSDAIG/SQLDIAG, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
+pssdiag.cmd executes a utility called SQLDIAG.EXE which also ships with SQL Server. Therefore you can either call PSSDIAG.CMD or SQLDIAG.EXE interchangeably.
+For more advanced scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
 
-- [Automatically Starting and Stopping SQLdiag](https://docs.microsoft.com/sql/tools/sqldiag-utility?#automatically-starting-and-stopping-sqldiag)
+
