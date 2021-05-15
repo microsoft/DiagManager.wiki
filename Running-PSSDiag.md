@@ -19,7 +19,23 @@
 
 ## More Information
 
-pssdiag.cmd executes a utility called SQLDIAG.EXE which also ships with SQL Server. Therefore you can either call PSSDIAG.CMD or SQLDIAG.EXE interchangeably.
-For more advanced scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
+PSSDIAG.cmd executes a utility called SQLDIAG.EXE which also ships with SQL Server. Therefore you can either call PSSDIAG.CMD or SQLDIAG.EXE interchangeably.
+
+More advanced scenarios on running PSSDIAG
+
+* If you want to run PSSDIAG for a specific amount of time, say for 3 hours you can use /E:
+
+`PSSDIAG /E +03:00:00`
+
+* To delay the start of the PSSDIAG collection for a specific amount of time, say 2 hours from now, you can use /B: 
+
+`PSSDIAG /B +02:00:00`
+
+* To configure PSSDIAG to restart every 3 hours and collect data continuously
+
+`PSSDIAG.EXE /E +03:00:00 /L /Q`
+
+
+For more information on all these scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
 
 
