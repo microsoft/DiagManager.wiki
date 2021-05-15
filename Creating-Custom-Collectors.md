@@ -1,53 +1,48 @@
 ## Creating Custom Collectors
 
-At times, you need to create you own [custom collectors](https://github.com/Microsoft/DiagManager/wiki/Customer-Collector) for use.  Here are a couple of walk-thrus that allow you to create your own custom collectors.
+At times, you need to create you own [custom collector](https://github.com/Microsoft/DiagManager/wiki/Customer-Collector) for use.  Here are a couple of walk-thrus that allow you to create your own custom collectors (utility and T-SQL).
 
-**Creating a TSQL Script collector.**
+### Create a Utility Collector
 
-1. Create a TSQL Script for things you want to collect and save the file called myscript.sql.    You can put any TSQL script in the file.
-2. Go to c:\Program Files\Microsoft\Pssdiag\CustomDiagnostics  or c:\Program Files(x86)\Microsoft\Pssdiag\CustomDiagnostics
-3. Copy \_MyCollectors and rename it MyCollector (still in Customdiagnostics directory)
-  - sql to the new folder.
-  - Open CustomDiag.XML. Leave just one entry of customtask node and delete all other nodes.
-  - Open the readme.rtf and change the content to suit your need for this custom collector.  this usually provides explanation or instruction.
-4. Launch Diag Config Manager program
-  - Right click &quot;MyCollector&quot; and choose &quot;details&quot;.
-  - Add one entry by starting to type in the last row
-  - Name -- &quot;My Script&quot;
-  - Type -- choose &quot;TSQL\_Script&quot;
-  - Collection Point -- choose &quot;Startup&quot;
-  - Wait -- choose &quot;OnlyOnShutdown&quot;
-  - Command:  enter &quot;Myscript.sql&quot;
-  - Click OK.  this will save your configuration to customdiagl.xml
-5. Test by selecting your collector to create a package to run. Pssdiag should  a file &lt;machine&gt;\_&lt;sql\_instance&gt;\_mycollector\_myscript.out.
+1. Once you have configured PSSDIAG and extracted the PSSD.ZIP, locate the pssdiag.xml file in the extracted folder
+2. Open it in a text editor and go to the bottom of the file where you can create a new CustomGroup XML element
+3. Copy and Paste the CustomGroup with name "SQL Server Perf Stats" and paste it right below it
 
-**Creating a collector that would run your own utility**
+4. Now modify the new CustomGroup by changing the name and removing the top 3 of the custom tasks. The bottom custom task with name "Top CPU Query Show Plan XML" will remain
+5. Let's create a Custom Group named NetworkInfo with a custom Task named PingRequests, which will be a utility executing the PingTest.cmd
+	
+	<CustomGroup name="NetworkInfo" enabled="true">
+	   <CustomTask enabled="true" groupname="NetworkInfo" taskname="PingRequests" type="Utility" point="shutdown" wait="Yes" cmd="PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1" pollinginterval="0" />
+	</CustomGroup>
+	
+   The command (cmd) may seem a bit cryptic:
+	
+    `PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1`
+	
+   It means this where %output_name% is the \output folder:
+	
+    `PingTest.cmd >"%output_name%.TXT" 2>&1`
+	
+6. Save the pssdiag.xml
+7. Create a **PingTest.cmd** file in the \pssd folder and type the following command:
 
-1. Go to c:\Program Files\Microsoft\Pssdiag\CustomDiagnostics  or c:\Program Files(x86)\Microsoft\Pssdiag\CustomDiagnostics
-2. Copy \_MyCollectors and rename it MyCollector (still in Customdiagnostics directory)
-  - copy your utility (example myutility.exe)  to the new folder.
-  - Open CustomDiag.XML. Leave just one entry of customtask node and delete all other nodes.
-  - Open the readme.rtf and change the content to suit your need for this custom collector.  this usually provides explanation or instruction.
-3. Launch Diag Config Manager program
-  - Right click &quot;MyCollector&quot; and choose &quot;details&quot;.
-  - Add one entry by starting to type in the last row
-  - Name -- &quot;MyUtility&quot;
-  - Type -- choose &quot;Utility&quot;
-  - Collection Point -- choose &quot;Startup&quot;
-  - Wait -- choose &quot;OnlyOnShutdown&quot;
-  - Command:  enter MyUtility.exe &quot;%output\_name%.TXT&quot; 2&gt;&amp;1
-  - Click OK.  this will save your configuration to customdiagl.xml
-4. Test by selecting your collector to create a package to run. Pssdiag should  a file &lt;machine&gt;\_&lt;sql\_instance&gt;\_mycollector\_myutility.txt
+   `ping www.microsoft.com`
 
-  ** How to add a custom TSQL task to an existing group**
+8. Run pssdiag.cmd
+	
+	
+	`2021/05/15 04:23:38.74 SQLDIAG Ctrl+C pressed.  Shutting down the collector`
 
-1. Launch Diag Manager
-2. right click on the custom group under &quot;Custom Diagnositcs&quot; and click on Details
-3. At the end of table start entering your information.
-  - Name:  enter your task name
-  - Type: chose &quot;TSQL\_Script&quot;
-  - &quot;Collection Point&quot;: choose &quot;Startup&quot; or your own choice
-  - &quot;Wait&quot;: select No
-  - under command: enter your script name
-4. Then put your script in the folder under %ProgramFiles%\Microsoft\PSSDiag\CustomDiagnostics\&lt;your custom diagnostics group&gt;.  In CustomerDiagnostics folder, there are many subdirctories.  These will show up under &quot;Custom Diagnostics&quot; in Diag Manager.
-5. You are ready to use it.
+	`2021/05/15 04:23:39.26 servername\* Shutting down the collector`
+
+        ...  
+
+	`2021/05/15 04:23:54.44 servername\* SQL Server Perf Stats: Perf Stats Snapshot`
+
+	`2021/05/15 04:23:55.58 servername\* SQL Server Perf Stats: Top CPU Query Show Plan XML`
+
+	`2021/05/15 04:23:57.31 servername\* NetworkInfo: PingRequests`
+	
+9. Look at the \output folder now and you will see this file:
+	
+   **servername__NetworkInfo_PingRequests_Shutdown.TXT**
