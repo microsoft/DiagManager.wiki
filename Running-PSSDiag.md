@@ -13,7 +13,42 @@
 
 6. Wait for PSSDIAG to completely initialize. You will see a message: `SQLDIAG Collection started. Press Ctrl+C to stop.`
 7. Re-create the problem that you want to trace
-5. To stop PSSDIAG, press Ctrl+C once and wait for it to completely shutdown.  You may be prompted to press "Y" to complete the batch shutdown.
+8. To stop PSSDIAG, press Ctrl+C once and wait for it to completely shutdown.  
+
+9. You will see messages like this:
+
+   `SQLDIAG Ctrl+C pressed.  Shutting down the collector`
+
+   `Shutting down the collector`
+
+   `SQL Base: ClusterLogs UTCLast24Hrs`
+
+   `SQL Base: DBCC LogInfo`
+
+   `SQL Base: Errorlog.0`
+
+   `SQL Base: Errorlog.1`
+
+   `SQL Base: Errorlog.2`
+  
+   `SQL Base: Errorlog_All`
+
+   `SQL Server Perf Stats: Perf Stats Snapshot`
+
+   `SQL Server Perf Stats: Top CPU Query Show Plan XML`
+
+   `Dumping the Application Eventlog...`
+
+   `Dumping the Security Eventlog...`
+
+   `Dumping the System Eventlog...`
+
+   `SQLDIAG Ending data collection.  Please wait while the process shuts down and files are compressed (this may take several minutes)`
+
+   Note: You may be prompted to press "Y" to complete the batch shutdown. 
+
+   `Terminate batch job (Y/N)? y`
+
 6. Files are captured in **\output** directory. Zip and copy to a different machine for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
 
 
