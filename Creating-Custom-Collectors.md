@@ -43,7 +43,7 @@ At times, you need to create you own [custom collector](https://github.com/Micro
 
    `ping www.microsoft.com`
 
-8. Run pssdiag.cmd
+8. Run pssdiag.cmd. Once you press CTRL+C to shut it down:
 	
 	
 	`2021/05/15 04:23:38.74 SQLDIAG Ctrl+C pressed.  Shutting down the collector`
@@ -61,3 +61,43 @@ At times, you need to create you own [custom collector](https://github.com/Micro
 9. Look at the \output folder now and you will see this file:
 	
    **servername__NetworkInfo_PingRequests_Shutdown.TXT**
+
+
+### Create a T-SQ: Collector
+
+
+10. Open the pssdiag.xml again 
+11. Create a new line in the NetworkInfo CustomGroup with a T-SQL collector. 
+- TaskName=SQLServerName
+- Type=TSQL_Script
+- cmd=SQLServerName.sql
+
+
+            <CustomGroup name="NetworkInfo" enabled="true">
+              <CustomTask enabled="true" groupname="NetworkInfo" taskname="PingRequests" type="Utility" point="shutdown" wait="Yes" cmd="PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1" pollinginterval="0" />
+              <CustomTask enabled="true" groupname="NetworkInfo" taskname="SQLServerName" type="TSQL_Script" point="shutdown" wait="OnlyOnShutdown" cmd="SQLServerName.sql" pollinginterval="0" />
+            </CustomGroup>
+
+11. Create a new file in your \pssd folder named SQLServerName.sql and add the following text in the file
+	
+	select serverproperty('servername')
+
+12. Save the Pssdiag.xml 
+13. Execute PSSDIAG and stop it.
+
+	`2021/05/15 04:23:38.74 SQLDIAG Ctrl+C pressed.  Shutting down the collector`
+
+	`2021/05/15 04:23:39.26 servername\* Shutting down the collector`
+
+        ...  
+
+	`2021/05/15 04:23:54.44 servername\* SQL Server Perf Stats: Perf Stats Snapshot`
+
+	`2021/05/15 04:23:55.58 servername\* SQL Server Perf Stats: Top CPU Query Show Plan XML`
+
+	`2021/05/15 04:23:57.31 servername\* NetworkInfo: PingRequests`
+	`2021/05/15 04:23:57.31 servername\* NetworkInfo: SQLServerName`
+
+14. Review the output folder. You will see this file. Examine its output.
+
+    **servername__SQLServerName_Shutdown.OUT**
