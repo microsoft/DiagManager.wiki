@@ -1,8 +1,14 @@
 ## Running Pssdiag
 
-1. Create a PSSDIAGpackage zip file.  If you haven't done so, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
-2. Copy the .zip to the machine where SQL Server is running or active node if it's a cluster. Use a local drive preferably a dedicated drive different from the where databases reside. Do not use network drives as this will impact performance.
-3. Extract the contents of the .zip file (for example in `D:\pssd`)
+1. Create a PSSDIAG zip file.  If you haven't done so, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
+2. Copy the .zip to the machine where SQL Server is running or active node if it's a cluster. 
+3. Extract the contents of the .zip file to a folder (for example in `D:\pssd`)
+
+   The folder must meet the following requirements:
+    - SQL Server startup account has Full Control permission of this folder.
+    - The drive should be fast performing and NOT a network-mapped drive. Preferably a dedicated drive, different from the where databases reside
+    - The drive has sufficient disk space for the PSSDIAG data (run PSSDIAG for 1 minute to estimate how much output data is generated).
+
 4. Open an admin Command Prompt and go to the folder.
 
    `d:\>cd pssd`
@@ -16,6 +22,7 @@
 8. To stop PSSDIAG, press Ctrl+C once and wait for it to completely shutdown.  
 
 9. You will see messages like this:
+
 
    `SQLDIAG Ctrl+C pressed.  Shutting down the collector`
 
