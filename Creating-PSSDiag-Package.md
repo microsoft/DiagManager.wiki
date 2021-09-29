@@ -27,7 +27,8 @@ Double click DiagManager.exe
 
 **4. Choose one (or more) scenarios**
 
-It is recommended that you select one scenario that matches your data collection needs. Note that scenarios will appear and disappear when you choose different versions of SQL Server because some scenarios are not applicable to the version you choose.  For example In-Memory OLTP scenario is only applicable to SQL Server 2014 or above.
+It is recommended that you select one scenario that matches your data collection needs. The General Performance scenario is the most common choice.
+Note that scenarios will appear and disappear when you choose different versions of SQL Server because some scenarios are not applicable to the version you choose.  For example In-Memory OLTP scenario is only applicable to SQL Server 2014 or above.
 
 
 [[/Images/select_scenarios.png]]
