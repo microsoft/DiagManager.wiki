@@ -41,70 +41,60 @@ At times, you need to create you own [custom collector](https://github.com/Micro
     **Note:**
     Keep in mind that the 'enabled' attribute for the \<CustomGroup\> is not honored. Therefore, regardless of "false" or "true" the group will run. If you want to disable a task, you can set enabled="false" at the \<CustomTask\> level.
 
-    <CustomGroup name="SQL Server Perf Stats" enabled="true">
-      <CustomTask enabled="false" groupname="... />
-    </CustomGroup>
+       <CustomGroup name="SQL Server Perf Stats" enabled="true">
+         <CustomTask enabled="false" groupname="..." />
+       </CustomGroup>
 
 6. Save the **pssdiag.xml**
 7. Create and save a **PingTest.cmd** file in the \pssd folder with the following command inside it:
 
    `ping www.microsoft.com`
 
-8. Run pssdiag.cmd. Once you press CTRL+C to shut it down:
+8. Run **pssdiag.cmd**. Once you press CTRL+C to shut it down you will see your NetworkInfo collector:
 	
 	
-	`2021/05/15 04:23:38.74 SQLDIAG Ctrl+C pressed.  Shutting down the collector`
-
-	`2021/05/15 04:23:39.26 servername\* Shutting down the collector`
-
-        ...  
-
-	`2021/05/15 04:23:54.44 servername\* SQL Server Perf Stats: Perf Stats Snapshot`
-
-	`2021/05/15 04:23:55.58 servername\* SQL Server Perf Stats: Top CPU Query Show Plan XML`
-
-	`2021/05/15 04:23:57.31 servername\* NetworkInfo: PingRequests`
+        2021/05/15 04:23:38.74 SQLDIAG Ctrl+C pressed.  Shutting down the collector</ br>
+        2021/05/15 04:23:39.26 servername\* Shutting down the collector
+        2021/05/15 04:23:54.44 servername\* SQL Server Perf Stats: Perf Stats Snapshot
+        2021/05/15 04:23:55.58 servername\* SQL Server Perf Stats: Top CPU Query Show Plan XML
+        2021/05/15 04:23:57.31 servername\* NetworkInfo: PingRequests
 	
 9. Look at the \output folder now and you will see this file:
 	
    **servername__NetworkInfo_PingRequests_Shutdown.TXT**
 
 
-### Create a T-SQ: Collector
+### Create a T-SQL Custom Collector
 
 
-10. Open the pssdiag.xml again 
-11. Create a new line in the NetworkInfo CustomGroup with a T-SQL collector. 
-- TaskName=SQLServerName
-- Type=TSQL_Script
-- cmd=SQLServerName.sql
+10. Open the **pssdiag.xml** again 
+11. Create a new line in the NetworkInfo \<CustomGroup\> with a T-SQL collector. 
+    - TaskName=SQLServerName
+    - Type=TSQL_Script
+    - cmd=SQLServerName.sql
+    - point="shutdown"
 
+    This is what the group would look like:
 
-      <CustomGroup name="NetworkInfo" enabled="true">
-        <CustomTask enabled="true" groupname="NetworkInfo" taskname="PingRequests" type="Utility" point="shutdown" wait="Yes" cmd="PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1" pollinginterval="0" />
-        <CustomTask enabled="true" groupname="NetworkInfo" taskname="SQLServerName" type="TSQL_Script" point="shutdown" wait="OnlyOnShutdown" cmd="SQLServerName.sql" pollinginterval="0" />
-      </CustomGroup>
+        <CustomGroup name="NetworkInfo" enabled="true">
+          <CustomTask enabled="true" groupname="NetworkInfo" taskname="PingRequests" type="Utility" point="shutdown" wait="Yes" cmd="PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1" pollinginterval="0" />
+          <CustomTask enabled="true" groupname="NetworkInfo" taskname="SQLServerName" type="TSQL_Script" point="shutdown" wait="OnlyOnShutdown" cmd="SQLServerName.sql" pollinginterval="0" />
+        </CustomGroup>
 
-11. Create a new file in your \pssd folder named SQLServerName.sql and add the following text in the file
+11. Create a new file in your \pssd folder named **SQLServerName.sql** and add the following text in the file
 	
-	select serverproperty('servername')
+     `select serverproperty('servername')`
 
-12. Save the Pssdiag.xml 
-13. Execute PSSDIAG and stop it.
+12. Save the **pssdiag.xml** if you have not already
+13. Execute **PSSDIAG **and stop it. You will see the new T-SQL collector SQLServerName
 
-	`2021/05/15 04:23:38.74 SQLDIAG Ctrl+C pressed.  Shutting down the collector`
-
-	`2021/05/15 04:23:39.26 servername\* Shutting down the collector`
-
+        2021/05/15 04:23:38.74 SQLDIAG Ctrl+C pressed.  Shutting down the collector
+        2021/05/15 04:23:39.26 servername\* Shutting down the collector
         ...  
-
-	`2021/05/15 04:23:54.44 servername\* SQL Server Perf Stats: Perf Stats Snapshot`
-
-	`2021/05/15 04:23:55.58 servername\* SQL Server Perf Stats: Top CPU Query Show Plan XML`
-
-	`2021/05/15 04:23:57.31 servername\* NetworkInfo: PingRequests`
-
-	`2021/05/15 04:23:57.31 servername\* NetworkInfo: SQLServerName`
+        2021/05/15 04:23:54.44 servername\* SQL Server Perf Stats: Perf Stats Snapshot
+        2021/05/15 04:23:55.58 servername\* SQL Server Perf Stats: Top CPU Query Show Plan XML
+        2021/05/15 04:23:57.31 servername\* NetworkInfo: PingRequests
+        2021/05/15 04:23:57.31 servername\* NetworkInfo: SQLServerName
 
 14. Review the output folder. You will see this file. Examine its output.
 
