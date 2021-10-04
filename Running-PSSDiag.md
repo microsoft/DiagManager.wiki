@@ -1,13 +1,13 @@
 ## Running Pssdiag
 
-1. Create a PSSDIAG zip file.  If you haven't done so, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
-2. Copy the .zip to the machine where SQL Server is running or active node if it's a cluster. 
+1. Locate your **Pssdiag** zip file.  If you do not have one, here are instructions on how to create one, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
+2. Copy the .zip to the machine where SQL Server is running or the active node if it's a cluster. 
 3. Extract the contents of the .zip file to a folder (for example in `D:\pssd`)
 
    The folder must meet the following requirements:
-    - SQL Server startup account has Full Control permission of this folder.
+    - SQL Server startup/service account has Full Control permission of this folder.
     - The drive should be fast performing and NOT a network-mapped drive. Preferably a dedicated drive, different from the where databases reside
-    - The drive has sufficient disk space for the PSSDIAG data (run PSSDIAG for 1 minute to estimate how much output data is generated).
+    - The drive has sufficient disk space for the PSSDIAG data (run PSSDIAG for 1 minute to estimate how much output data is generated)
 
 4. Open an admin Command Prompt and go to the folder.
 
@@ -21,7 +21,7 @@
    d:\pssd>pssdiag.cmd
    ```
 
-6. Wait for PSSDIAG to completely initialize. You will see a message: `SQLDIAG Collection started. Press Ctrl+C to stop.`
+6. Wait for **Pssdiag** to completely initialize. You will see a message: `SQLDIAG Collection started. Press Ctrl+C to stop.`
 7. Re-create the problem that you want to trace
 8. To stop PSSDIAG, press Ctrl+C once and wait for it to completely shutdown.  
 
@@ -42,16 +42,18 @@
        Dumping the System Eventlog...
        SQLDIAG Ending data collection.  Please wait while the process shuts down and files are compressed (this may take several minutes)
 
-  Note: You may be prompted to press "Y" to complete the batch shutdown. 
+>Note: 
+>You may be prompted to press "Y" to complete the batch. 
 
        Terminate batch job (Y/N)? y
 
-6. Files are captured in **\output** directory. Zip and copy to a different machine for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
+6. Zip the **\output** directory which contains the captured logs. 
+7. Copy the zip file to a different machine and/or send for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
 
 
 ## More Information
 
-PSSDIAG.cmd executes a utility called SQLDIAG.EXE which also ships with SQL Server. Therefore you can either call PSSDIAG.CMD or SQLDIAG.EXE interchangeably.
+PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/sql/tools/sqldiag-utility) which also ships with SQL Server. Therefore you can call PSSDIAG.CMD or SQLDiag.exe interchangeably.
 
 More advanced scenarios on running PSSDIAG
 
