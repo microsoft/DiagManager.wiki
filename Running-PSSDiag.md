@@ -11,11 +11,15 @@
 
 4. Open an admin Command Prompt and go to the folder.
 
-   `d:\>cd pssd`
+   ```Command Prompt
+   d:\>cd pssd
+   ```
 
 5. Run pssdiag.cmd from Command Prompt 
 
-   `d:\>pssdiag.cmd`
+   ```Command Prompt
+   d:\pssd>pssdiag.cmd
+   ```
 
 6. Wait for PSSDIAG to completely initialize. You will see a message: `SQLDIAG Collection started. Press Ctrl+C to stop.`
 7. Re-create the problem that you want to trace
@@ -23,38 +27,24 @@
 
 9. You will see messages like this:
 
+       SQLDIAG Ctrl+C pressed.  Shutting down the collector
+       Shutting down the collector
+       SQL Base: ClusterLogs UTCLast24Hrs
+       SQL Base: DBCC LogInfo
+       SQL Base: Errorlog.0
+       SQL Base: Errorlog.1
+       SQL Base: Errorlog.2
+       SQL Base: Errorlog_All
+       SQL Server Perf Stats: Perf Stats Snapshot
+       SQL Server Perf Stats: Top CPU Query Show Plan XML
+       Dumping the Application Eventlog...
+       Dumping the Security Eventlog...
+       Dumping the System Eventlog...
+       SQLDIAG Ending data collection.  Please wait while the process shuts down and files are compressed (this may take several minutes)
 
-   `SQLDIAG Ctrl+C pressed.  Shutting down the collector`
+  Note: You may be prompted to press "Y" to complete the batch shutdown. 
 
-   `Shutting down the collector`
-
-   `SQL Base: ClusterLogs UTCLast24Hrs`
-
-   `SQL Base: DBCC LogInfo`
-
-   `SQL Base: Errorlog.0`
-
-   `SQL Base: Errorlog.1`
-
-   `SQL Base: Errorlog.2`
-  
-   `SQL Base: Errorlog_All`
-
-   `SQL Server Perf Stats: Perf Stats Snapshot`
-
-   `SQL Server Perf Stats: Top CPU Query Show Plan XML`
-
-   `Dumping the Application Eventlog...`
-
-   `Dumping the Security Eventlog...`
-
-   `Dumping the System Eventlog...`
-
-   `SQLDIAG Ending data collection.  Please wait while the process shuts down and files are compressed (this may take several minutes)`
-
-   Note: You may be prompted to press "Y" to complete the batch shutdown. 
-
-   `Terminate batch job (Y/N)? y`
+       Terminate batch job (Y/N)? y
 
 6. Files are captured in **\output** directory. Zip and copy to a different machine for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
 
@@ -67,16 +57,19 @@ More advanced scenarios on running PSSDIAG
 
 * If you want to run PSSDIAG for a specific amount of time, say for 3 hours you can use /E:
 
-`PSSDIAG /E +03:00:00`
-
+   ```Command Prompt
+   PSSDIAG /E +03:00:00
+   ```
 * To delay the start of the PSSDIAG collection for a specific amount of time, say 2 hours from now, you can use /B: 
 
-`PSSDIAG /B +02:00:00`
-
+   ```Command Prompt
+   PSSDIAG /B +02:00:00`
+   ```
 * To configure PSSDIAG to restart every 3 hours and collect data continuously
 
-`PSSDIAG.EXE /E +03:00:00 /L /Q`
-
+   ```Command Prompt
+   PSSDIAG.EXE /E +03:00:00 /L /Q
+   ```
 
 For more information on all these scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
 
