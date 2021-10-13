@@ -2,7 +2,7 @@
 
 At times, you need to create you own [custom collector](https://github.com/Microsoft/DiagManager/wiki/Customer-Collector) for use.  Here are a couple of walk-thrus that allow you to create your own custom collectors (utility and T-SQL).
 
-### Create a Utility Collector
+### Create a Utility Custom Collector
 
 1. Once you have configured PSSDIAG and extracted the PSSD.ZIP, locate the pssdiag.xml file in the extracted folder
 2. Open it in a text editor and go to the bottom of the file where you can create a new CustomGroup XML element
