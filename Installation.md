@@ -1,6 +1,6 @@
 ## Installation
 
-1. Download latest binary files from [Release Tab](https://github.com/Microsoft/DiagManager/releases).
-2. Extract to a folder from the machine 
-3. Launch DiagManager.Exe to use
-4. Check back frequently for updates
+1. Download the PSSDIAG_v_XX_XX_XX_XX.EXE [Release Tab](https://github.com/Microsoft/DiagManager/releases)
+1. Double-click on it to allow files to be extracted in a path location of your choice
+1. You will now see a zip file which you can extract into a subfolder, e.g. \Diagmanager_vXX_XX_XX_XX
+1. Execute DiagManager.exe to launch the Pssdiag & Sqldiag Configuration Manager
