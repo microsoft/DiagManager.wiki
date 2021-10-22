@@ -70,9 +70,33 @@ More advanced scenarios on running PSSDIAG
 * To configure PSSDIAG to restart every 3 hours and collect data continuously
 
    ```Command Prompt
-   PSSDIAG.EXE /E +03:00:00 /L /Q
+   PSSDIAG /E +03:00:00 /L /Q
    ```
 
 For more information on all these scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
 
 
+## Alternative PSSDIAG execution
+
+If for some reason you have issues with running Pssdiag.cmd and corresponding SQLDiag.exe, the tool offers an alternative way to gather the needed logs.
+
+### ManualStart.cmd
+
+This batch file is designed to execute all of the T-SQL scripts and Perfmon that PSSDIAG usually collects without having to rely on SQLDiag.exe collector. It simply invokes each script via SQLCMD.EXE or Logman.exe (for Perfmon) while you are reproducing the issue to be captured. The script is meaningful to use only in cases where you configured log collection for a single instance. This will allow SQLCMD.EXE to connect to the correct instance and run the data collection. If you configured your instances with "*" , meaning all instances, this method of log collection will not work.
+Execute it by double-clicking on the file or running it from command prompt.
+
+```cmd
+ManualStop.cmd
+```
+
+Once you are ready to stop the log collection, you can invoke ManualStop.cmd
+
+
+
+### ManualStop.cmd
+
+Use this file to stop log collection that was initiated by **ManualStart.cmd** as well as gather any logs typically configured to be collected on PSSDIAG shutdown. Run it by double-clicking on the file or executing it from command prompt
+
+```cmd
+ManualStop.cmd
+```
