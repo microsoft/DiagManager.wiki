@@ -4,8 +4,8 @@ A customer collector is a diagnostics collection that shows up under "Custom Dia
 By default, the Sqldiag collector engine can collect profiler traces, perfmon, errorlogs and server configuration information. But the collector engine has framework that allows a user to define custom diagnostics (custom collectors).
 In addition to available collectors shipped for the project, you can define your own custom collectors that allow you to
 
-1. run TSQL scripts
-2. run utilities such as batch file or exe
+1. run T-SQL scripts
+2. run utilities such as a batch file (*.CMD or *.BAT) or an .EXE
 3. run JScript or VBScript
 4. export registry key
 
