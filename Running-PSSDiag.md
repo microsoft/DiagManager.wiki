@@ -1,6 +1,128 @@
 ## Running Pssdiag
 
 1. Locate your **Pssdiag** zip file.  If you do not have one, here are instructions on how to create one, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
+2. Copy the .zip to the machine where SQL Server is running or the active node if it's a cluster.
+3. Extract the contents of the .zip file to a folder (for example in `D:\pssd`)
+
+   The folder must meet the following requirements:
+    - SQL Server startup/service account has Full Control permission of this folder.
+    - The drive should be fast performing and NOT a network-mapped drive. Preferably a dedicated drive, different from the where databases reside
+    - The drive has sufficient disk space for the PSSDIAG data (run PSSDIAG for 1 minute to estimate how much output data is generated)
+
+4. Open an Admin Windows PowerShell and go to the folder.
+
+   ```Powershell
+   PS D:\>cd pssd
+   ```
+
+5. Run **pssdiag.ps1** from PowerShell  
+
+   ```Powershell
+   PS D:\pssd> pssdiag.ps1
+   ```
+
+   *Alternatively*, you can run the pssdiag.ps1 file from a admin Command Prompt
+
+   ```Console
+   cd d:\pssd
+   d:\pssd> powershell -File pssdiag.ps1
+   ```
+  
+   This will launch a console window which will execute SQLDiag.exe, which ships with SQL Server.
+  
+   **NOTE:** If you do not have SQL Server installed on the system, PSSDIAG cannot execute because it depends on teh SQLDiag.exe utility.
+
+6. Wait for **Pssdiag** to completely initialize. You will see a message: `SQLDIAG Collection started. Press Ctrl+C to stop.` once this has happened
+7. Re-create the problem that you want to trace
+8. To stop PSSDIAG, press Ctrl+C *once* and wait for it to completely shutdown.  
+
+9. You will see messages like this:
+
+      ```output
+       SQLDIAG Ctrl+C pressed.  Shutting down the collector
+       Shutting down the collector
+       SQL Base: ClusterLogs UTCLast24Hrs
+       SQL Base: DBCC LogInfo
+       SQL Base: Errorlog.0
+       SQL Base: Errorlog.1
+       SQL Base: Errorlog.2
+       SQL Base: Errorlog_All
+       SQL Server Perf Stats: Perf Stats Snapshot
+       SQL Server Perf Stats: Top CPU Query Show Plan XML
+       Dumping the Application Eventlog...
+       Dumping the Security Eventlog...
+       Dumping the System Eventlog...
+       SQLDIAG Ending data collection.  Please wait while the process shuts down and files are compressed (this may take several minutes)
+      ```
+
+**Note:** You may be prompted to press "Y" to complete the batch. 
+
+  ```output
+  Terminate batch job (Y/N)? y
+  ```
+
+6. Zip the **\output** directory which contains the captured logs. 
+7. Copy the zip file to a different machine and/or send for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
+
+
+## Custom executions of PSSDIAG
+
+PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/sql/tools/sqldiag-utility) which also ships with SQL Server. Therefore you can call PSSDIAG.CMD or SQLDiag.exe interchangeably.
+
+More advanced scenarios on running PSSDIAG
+
+* If you want to run PSSDIAG for a specific amount of time, say for 3 hours you can use /E:
+
+   ```Powershell
+   pssdiag.ps1 -E +03:00:00
+   ```
+* To delay the start of the PSSDIAG collection for a specific amount of time, say 2 hours from now, you can use /B: 
+
+   ```Powershell
+   pssdiag.ps1 -B +02:00:00
+   ```
+* To configure PSSDIAG to restart every 3 hours and collect data continuously
+
+   ```Powershell
+   pssdiag.ps1 -E +03:00:00 /L /Q
+   ```
+
+For more information on all these scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
+
+
+## Alternative PSSDIAG execution
+
+If for some reason you have issues with running Pssdiag.cmd and corresponding SQLDiag.exe, the tool offers an alternative way to gather most of the needed logs, assuming PSSDIAG was configured it for a single instance.
+When you configure PSSDIAG to collect data from a single instance (Instance Name is not "*" but a specific name), the pssdiag zip file will contain two additional files: ManualStart.txt and ManualStop.txt
+
+### ManualStart.txt and ManualStop.txt
+
+These files are to be used in cases where execution of PSSDIAG does not work for some reason. It allows you to manually collect some base information.
+This includes Perfmon, Perfstat scripts and some other configuration information for the instance (sp_configure, sys.databses, etc) without having to rely on SQLDiag.exe collector. The script is meaningful to use only in cases where you configured log collection for a single instance. This will allow SQLCMD.EXE to connect to the correct instance and run the data collection. If you configured your instances with "*" , meaning all instances, this method of log collection will not work.
+
+### How to use
+
+1. Rename the ManualStart.txt file to ManualStart.cmd by change the extension
+1. Rename the ManualStop.txt to ManualStop.cmd by changing the extension
+1. Execute ManualStart.cmd from a Command Prompt by running:
+
+   ```Console
+   ManualStart.cmd
+   ```
+
+1. When ready to stop, execute ManualStop.cmd from another Command Prompt window
+
+   ```Console
+   ManualStop.cmd
+   ```
+1. Find the collected data in the \Output folder
+
+
+*******************************************************************************************************
+
+## Running Pssdiag (previos versions)
+
+1. Locate your **Pssdiag** zip file.  If you do not have one, here are instructions on how to create one, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
 2. Copy the .zip to the machine where SQL Server is running or the active node if it's a cluster. 
 3. Extract the contents of the .zip file to a folder (for example in `D:\pssd`)
 
@@ -51,7 +173,7 @@
 7. Copy the zip file to a different machine and/or send for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
 
 
-## More Information
+## Custom executions of PSSDIAG (previous versions)
 
 PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/sql/tools/sqldiag-utility) which also ships with SQL Server. Therefore you can call PSSDIAG.CMD or SQLDiag.exe interchangeably.
 
@@ -65,7 +187,7 @@ More advanced scenarios on running PSSDIAG
 * To delay the start of the PSSDIAG collection for a specific amount of time, say 2 hours from now, you can use /B: 
 
    ```Command Prompt
-   PSSDIAG /B +02:00:00`
+   PSSDIAG /B +02:00:00
    ```
 * To configure PSSDIAG to restart every 3 hours and collect data continuously
 
@@ -76,9 +198,9 @@ More advanced scenarios on running PSSDIAG
 For more information on all these scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
 
 
-## Alternative PSSDIAG execution
+## Alternative PSSDIAG execution (previous versions)
 
-If for some reason you have issues with running Pssdiag.cmd and corresponding SQLDiag.exe, the tool offers an alternative way to gather the needed logs.
+If for some reason you have issues with running Pssdiag.cmd and corresponding SQLDiag.exe, the tool offers an alternative way to gather most of the needed logs.
 
 ### ManualStart.cmd
 
