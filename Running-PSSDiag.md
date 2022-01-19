@@ -9,7 +9,7 @@
     - The drive should be fast performing and NOT a network-mapped drive. Preferably a dedicated drive, different from the where databases reside
     - The drive has sufficient disk space for the PSSDIAG data (run PSSDIAG for 1 minute to estimate how much output data is generated)
 
-4. Open an Admin Windows PowerShell and go to the folder.
+4. Open an Admin **Windows PowerShell** and go to the folder.
 
    ```Powershell
    PS D:\>cd pssd
@@ -120,7 +120,7 @@ This includes Perfmon, Perfstat scripts and some other configuration information
 
 *******************************************************************************************************
 
-## Running Pssdiag (previos versions)
+## Running Pssdiag (previous versions)
 
 1. Locate your **Pssdiag** zip file.  If you do not have one, here are instructions on how to create one, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
 2. Copy the .zip to the machine where SQL Server is running or the active node if it's a cluster. 
