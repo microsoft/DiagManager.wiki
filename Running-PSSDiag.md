@@ -12,13 +12,13 @@
 4. Open an Admin **Windows PowerShell** and go to the folder.
 
    ```Powershell
-   PS D:\>cd pssd
+   PS D:\>cd .\pssd
    ```
 
 5. Run **pssdiag.ps1** from PowerShell  
 
    ```Powershell
-   PS D:\pssd> pssdiag.ps1
+   PS D:\pssd> .\pssdiag.ps1
    ```
 
    *Alternatively*, you can run the pssdiag.ps1 file from a admin Command Prompt
