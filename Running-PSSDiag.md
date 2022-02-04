@@ -16,12 +16,12 @@
    PS D:\>cd .\pssd
    ```
 
-1. If you have **never** run Powershell scripts before on this system, ensure that execution Policy allows to run scripts (RemoteSigned or Unrestricted)
+1. If you have **never** run Powershell scripts before on this system, you must ensure that execution Policy allows to run scripts. Otherwise, you will get UnauthorizedAccess error `"pssdiag.ps1 cannot be loaded because running scripts is disabled on this system"`
 
    ```Powershell
    PS D:\pssd> Get-ExecutionPolicy
    ```
-   If the result is "Restricted", reset it to RemoteSigned for your user
+   If the result is "Restricted", reset it to RemoteSigned or Unrestricted for your user
 
    ```Powershell
    PS D:\pssd> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
@@ -43,11 +43,11 @@
   
    This will launch a console window which will execute SQLDiag.exe, which ships with SQL Server.
   
-   **NOTE:** If you do not have SQL Server installed on the system, PSSDIAG cannot execute because it depends on teh SQLDiag.exe utility.
+   **NOTE:** If you do not have SQL Server installed on the system, PSSDIAG cannot execute because it depends on the [SQLDiag](https://docs.microsoft.com/sql/tools/sqldiag-utility) utility.
 
 1. Wait for **Pssdiag** to completely initialize. You will see a message: `SQLDIAG Collection started. Press Ctrl+C to stop.` once this has happened
 1. Re-create the problem that you want to trace
-1. To stop PSSDIAG, press Ctrl+C *once* and wait for it to completely shutdown.  
+1. To stop PSSDIAG, press Ctrl+C **once** and wait for it to completely shutdown.  
 
 1. You will see messages like this:
 
