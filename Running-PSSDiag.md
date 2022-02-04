@@ -1,21 +1,34 @@
 ## Running Pssdiag
 
 1. Locate your **Pssdiag** zip file.  If you do not have one, here are instructions on how to create one, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
-2. Copy the .zip to the machine where SQL Server is running or the active node if it's a cluster.
-3. Extract the contents of the .zip file to a folder (for example in `D:\pssd`)
+1. Copy the .zip to the machine where SQL Server is running or the active node if it's a cluster.
+1. Extract the contents of the .zip file to a folder (for example in `D:\pssd`)
 
    The folder must meet the following requirements:
     - SQL Server startup/service account has Full Control permission of this folder.
     - The drive should be fast performing and NOT a network-mapped drive. Preferably a dedicated drive, different from the where databases reside
     - The drive has sufficient disk space for the PSSDIAG data (run PSSDIAG for 1 minute to estimate how much output data is generated)
 
-4. Open an Admin **Windows PowerShell** and go to the folder.
+
+1. Open an Admin **Windows PowerShell** and go to the folder.
 
    ```Powershell
    PS D:\>cd .\pssd
    ```
 
-5. Run **pssdiag.ps1** from PowerShell  
+1. If you have **never** run Powershell scripts before on this system, ensure that execution Policy allows to run scripts (RemoteSigned or Unrestricted)
+
+   ```Powershell
+   PS D:\pssd> Get-ExecutionPolicy
+   ```
+   If the result is "Restricted", reset it to RemoteSigned for your user
+
+   ```Powershell
+   PS D:\pssd> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   ```
+
+
+1. Run **pssdiag.ps1** from PowerShell  
 
    ```Powershell
    PS D:\pssd> .\pssdiag.ps1
@@ -32,11 +45,11 @@
   
    **NOTE:** If you do not have SQL Server installed on the system, PSSDIAG cannot execute because it depends on teh SQLDiag.exe utility.
 
-6. Wait for **Pssdiag** to completely initialize. You will see a message: `SQLDIAG Collection started. Press Ctrl+C to stop.` once this has happened
-7. Re-create the problem that you want to trace
-8. To stop PSSDIAG, press Ctrl+C *once* and wait for it to completely shutdown.  
+1. Wait for **Pssdiag** to completely initialize. You will see a message: `SQLDIAG Collection started. Press Ctrl+C to stop.` once this has happened
+1. Re-create the problem that you want to trace
+1. To stop PSSDIAG, press Ctrl+C *once* and wait for it to completely shutdown.  
 
-9. You will see messages like this:
+1. You will see messages like this:
 
       ```output
        SQLDIAG Ctrl+C pressed.  Shutting down the collector
@@ -55,14 +68,14 @@
        SQLDIAG Ending data collection.  Please wait while the process shuts down and files are compressed (this may take several minutes)
       ```
 
-**Note:** You may be prompted to press "Y" to complete the batch. 
+   **Note:** You may be prompted to press "Y" to complete the batch. 
 
-  ```output
-  Terminate batch job (Y/N)? y
-  ```
+   ```output
+   Terminate batch job (Y/N)? y
+   ```
 
-6. Zip the **\output** directory which contains the captured logs. 
-7. Copy the zip file to a different machine and/or send for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
+1. Zip the **\output** directory which contains the captured logs. 
+1. Copy the zip file to a different machine and/or send for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
 
 
 ## Custom executions of PSSDIAG
