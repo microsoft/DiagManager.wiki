@@ -84,12 +84,12 @@ PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/s
 
 More advanced scenarios on running PSSDIAG
 
-* If you want to run PSSDIAG for a specific amount of time, say for 3 hours you can use /E:
+* If you want to run PSSDIAG for a specific amount of time, say for 3 hours you can use -E:
 
    ```Powershell
    pssdiag.ps1 -E +03:00:00
    ```
-* To delay the start of the PSSDIAG collection for a specific amount of time, say 2 hours from now, you can use /B: 
+* To delay the start of the PSSDIAG collection for a specific amount of time, say 2 hours from now, you can use -B: 
 
    ```Powershell
    pssdiag.ps1 -B +02:00:00
@@ -97,7 +97,7 @@ More advanced scenarios on running PSSDIAG
 * To configure PSSDIAG to restart every 3 hours and collect data continuously
 
    ```Powershell
-   pssdiag.ps1 -E +03:00:00 /L /Q
+   pssdiag.ps1 -E +03:00:00 -L -Q
    ```
 
 For more information on all these scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
