@@ -104,12 +104,13 @@ More advanced scenarios on running PSSDIAG
    .\pssdiag.ps1 -E +03:00:00 -L -Q
    ```
 * To configure PSSDIAG as a Service (restart every 1 hours and collect data continuously)
-  Make sure to use the -P parameter and the output folder must be the same folder where the PSSDIAG files reside (pssdiag.xml, pssdiag.ps1, etc.)
 
    ```Powershell
    .\pssdiag.ps1 -R -L -E +00:01:00 -P C:\pssdiag\pssd\
    .\pssdiag.ps1 start
    ```
+  > NOTE
+  > Make sure to use the **-P** parameter and the folder it points to is the same folder where the PSSDIAG files reside (pssdiag.xml, pssdiag.ps1, etc.)
 
 For more information on all these scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
 
