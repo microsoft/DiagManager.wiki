@@ -106,7 +106,7 @@ More advanced scenarios on running PSSDIAG
 * To configure PSSDIAG as a Service (restart every 1 hours and collect data continuously)
 
    ```Powershell
-   .\pssdiag.ps1 -R -L -E +00:01:00 -P C:\pssdiag\pssd\
+   .\pssdiag.ps1 -R -L -E +00:01:00 -P C:\pssdiag\pssd
    .\pssdiag.ps1 start
    ```
   > NOTE
