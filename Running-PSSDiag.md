@@ -82,7 +82,7 @@
 1. Copy the zip file to a different machine and/or send for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
 
 
-## Advanced executions of PSSDIAG
+## Advanced scenarios for running PSSDIAG
 
 PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/sql/tools/sqldiag-utility) which also ships with SQL Server. Therefore you can call PSSDIAG.ps1 or SQLDiag.exe interchangeably.
 
@@ -205,7 +205,7 @@ This includes Perfmon, Perfstat scripts and some other configuration information
 7. Copy the zip file to a different machine and/or send for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
 
 
-## Custom executions of PSSDIAG (previous versions)
+## Advanced scenarios for running PSSDIAG (previous versions)
 
 PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/sql/tools/sqldiag-utility) which also ships with SQL Server. Therefore you can call PSSDIAG.CMD or SQLDiag.exe interchangeably.
 
