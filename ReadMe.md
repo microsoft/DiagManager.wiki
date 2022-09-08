@@ -14,7 +14,7 @@ Download latest release [here](https://github.com/microsoft/DiagManager/releases
    - The collector can only run on a machine that has SQL Server with targeted version (either client tools only or full version) installed
 
 ## **Installation**
-Download it from release tab or [Click here](https://github.com/Microsoft/DiagManager/files/690279/DiagManager13.0.1600.32.zip) to download.  Source files are also included in the release tab.
+Download it from release tab or [click here](https://github.com/microsoft/DiagManager/releases) to download.  Source files are also included in the release tab. There are releases for PSSDIAG for SQL Server running on Windows and Linux, as well as for Azure Arc-enabled SQL Managed Instance. Use the search box (Find a release) to quickly get to the release you need or simply scroll down.
 
 ## **How to use DiagManager**
 
