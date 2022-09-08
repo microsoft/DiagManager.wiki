@@ -18,7 +18,7 @@ Download it from release tab or [Click here](https://github.com/Microsoft/DiagMa
 
 ## **How to use DiagManager**
 
-[See getting started wiki](https://github.com/Microsoft/DiagManager/wiki/Getting-Started)
+[See getting started wiki](https://github.com/Microsoft/DiagManager/wiki/)
 
 ## How it works
 
