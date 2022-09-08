@@ -1,5 +1,3 @@
-## Creating Custom Collectors
-
 At times, you need to create you own [custom collector](https://github.com/Microsoft/DiagManager/wiki/Customer-Collector) for use.  Here are a couple of walk-thrus that allow you to create your own custom collectors (utility and T-SQL).
 
 ### Create a Utility Custom Collector
