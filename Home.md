@@ -1,4 +1,3 @@
-# DiagManager for SQLDiag and Pssdiag
 
 *  [Install PSSDIAG/SQLDIAG manager](Installation)
 * [Create a PSSDIAG package](https://github.com/Microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
