@@ -1,6 +1,5 @@
-## **Running pssdiag on a cluster**
 
-Running PSSDIAG on a Failover Clustered Instance requires extra steps
+Running PSSDIAG on a Failover Clustered Instance requires a couple of extra steps: 
 
 1. When creating the pssdiag package with DiagManager you will need to include connection info:
   - Specify the SQL Virtual Server name as Machine name
