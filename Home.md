@@ -1,6 +1,6 @@
 # DiagManager for SQLDiag and Pssdiag
 
-1. [Installation of PSSDIAG/SQLDIAG manager](Installation)
+1. [Install PSSDIAG/SQLDIAG manager](Installation)
 1. [Create a PSSDIAG package](https://github.com/Microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
 1. [Run PSSDIAG on a SQL Server instance](https://github.com/microsoft/DiagManager/wiki/Running-PSSDiag)
 1. [Run PSSDIAG on a cluster](https://github.com/microsoft/DiagManager/wiki/Running-PSSDiag-on-a-Cluster)
