@@ -82,11 +82,13 @@
 1. Copy the zip file to a different machine and/or send for analysis. [SQL Nexus](http://sqlnexus.codeplex.com/) can be used for performance analysis.
 
 
-## Custom executions of PSSDIAG
+## Advanced executions of PSSDIAG
 
 PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/sql/tools/sqldiag-utility) which also ships with SQL Server. Therefore you can call PSSDIAG.ps1 or SQLDiag.exe interchangeably.
 
 More advanced scenarios on running PSSDIAG
+
+### Schedule PSSDIAG to start or stop at specific times
 
 * If you want to run PSSDIAG for a specific amount of time, say for 3 hours you can use -E:
 
@@ -103,6 +105,8 @@ More advanced scenarios on running PSSDIAG
    ```Powershell
    .\pssdiag.ps1 -E +03:00:00 -L -Q
    ```
+### Configure PSSDIAG as a Service
+
 * To configure PSSDIAG as a Service (restart every 1 hours and collect data continuously)
 
    ```Powershell
@@ -111,15 +115,16 @@ More advanced scenarios on running PSSDIAG
    ```
   > NOTE
   > Make sure to use the **-P** parameter and the folder it points to is the same folder where the PSSDIAG files reside (pssdiag.xml, pssdiag.ps1, etc.)
+  > The requirement to use -P parameter will be removed in future versions
 
 For more information on all these scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
 
 
 
 
-## Alternative PSSDIAG execution
+## Alternative PSSDIAG data collection
 
-If for some reason you have issues with running Pssdiag.cmd and corresponding SQLDiag.exe, the tool offers an alternative way to gather most of the needed logs, assuming PSSDIAG was configured it for a single instance.
+If for some reason you have issues with running Pssdiag.cmd and the corresponding SQLDiag.exe, the tool offers an alternative way to gather most of the needed logs, assuming PSSDIAG was configured it for a **single **instance.
 When you configure PSSDIAG to collect data from a single instance (Instance Name is not "*" but a specific name), the pssdiag zip file will contain two additional files: ManualStart.txt and ManualStop.txt
 
 ### ManualStart.txt and ManualStop.txt
