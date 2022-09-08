@@ -107,6 +107,8 @@ More advanced scenarios on running PSSDIAG
    ```
 ### Configure PSSDIAG as a Service
 
+To avoid having to be logged on to the console when PSSDIAG runs, you can create a service. The you use the -R switch in combination with the other required switches to create/register the service. Once registered, you will see a new service in the Services applet called `SQLDIAG`. 
+
 * To configure PSSDIAG as a Service (restart every 1 hours and collect data continuously)
 
    ```Powershell
@@ -116,6 +118,18 @@ More advanced scenarios on running PSSDIAG
   > NOTE
   > Make sure to use the **-P** parameter and the folder it points to is the same folder where the PSSDIAG files reside (pssdiag.xml, pssdiag.ps1, etc.)
   > The requirement to use -P parameter will be removed in future versions
+
+* To stop the service
+   
+  ```Powershell
+  .\pssdiag.ps1 stop
+  ```
+* To unregister the service
+
+  ```Poweshell
+  .pssdiag.ps1 -U
+  ```
+
 
 For more information on all these scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
 
