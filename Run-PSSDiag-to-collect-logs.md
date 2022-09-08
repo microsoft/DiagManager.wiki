@@ -1,7 +1,3 @@
-## Running Pssdiag
-
-
-
 1. Locate your **Pssdiag** zip file.  If you do not have one, here are instructions on how to create one, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
 1. Copy the .zip to the machine where SQL Server is running or the active node if it's a cluster.
 1. Extract the contents of the .zip file to a folder (for example in `D:\pssd`)
