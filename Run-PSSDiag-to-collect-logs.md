@@ -6,12 +6,12 @@
   If you have **never** run Powershell scripts before on this system, you must ensure that execution Policy allows to run scripts. Otherwise, you will get UnauthorizedAccess error `"pssdiag.ps1 cannot be loaded because running scripts is disabled on this system"`
 
    ```Powershell
-   PS D:\pssd> Get-ExecutionPolicy
+   Get-ExecutionPolicy
    ```
    If the result is "Restricted", reset it to RemoteSigned or Unrestricted for your user
 
    ```Powershell
-   PS D:\pssd> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
    ```
 
 - Constrained Language Mode
@@ -19,13 +19,13 @@
   PSSDIAG does call .NET APIs in some cases and it does require `FullLanguage` constrained language mode. This is on by default.
 
    ```
-   PS C:\> $ExecutionContext.SessionState.LanguageMode
+   $ExecutionContext.SessionState.LanguageMode
    ```
 
   To enable that 
 
    ```
-   PS C:\> $ExecutionContext.SessionState.LanguageMode = "FullLanguage"
+   $ExecutionContext.SessionState.LanguageMode = "FullLanguage"
    ```
 
 ## Steps to run 
