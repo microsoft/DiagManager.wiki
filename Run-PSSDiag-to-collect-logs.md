@@ -1,3 +1,22 @@
+## Prerequisites
+
+- Pssdiag supports version **PowerShell 4.0 and higher**
+- Execution policy supported is **RemoteSigned** or less restrictive
+
+
+If you have **never** run Powershell scripts before on this system, you must ensure that execution Policy allows to run scripts. Otherwise, you will get UnauthorizedAccess error `"pssdiag.ps1 cannot be loaded because running scripts is disabled on this system"`
+
+   ```Powershell
+   PS D:\pssd> Get-ExecutionPolicy
+   ```
+   If the result is "Restricted", reset it to RemoteSigned or Unrestricted for your user
+
+   ```Powershell
+   PS D:\pssd> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   ```
+
+
+## Steps to run 
 1. Locate your **Pssdiag** zip file.  If you do not have one, here are instructions on how to create one, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
 1. Copy the .zip to the machine where SQL Server is running or the active node if it's a cluster.
 1. Extract the contents of the .zip file to a folder (for example in `D:\pssd`)
@@ -10,21 +29,10 @@
 
 1. Open an Admin **Windows PowerShell** and go to the folder.
 
-**Note: Pssdiag supports version PowerShell 4.0 and higher**
+
 
    ```Powershell
    PS D:\>cd .\pssd
-   ```
-
-1. If you have **never** run Powershell scripts before on this system, you must ensure that execution Policy allows to run scripts. Otherwise, you will get UnauthorizedAccess error `"pssdiag.ps1 cannot be loaded because running scripts is disabled on this system"`
-
-   ```Powershell
-   PS D:\pssd> Get-ExecutionPolicy
-   ```
-   If the result is "Restricted", reset it to RemoteSigned or Unrestricted for your user
-
-   ```Powershell
-   PS D:\pssd> Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
    ```
 
 
