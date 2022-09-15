@@ -14,19 +14,19 @@
    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
    ```
 
-- Constrained Language Mode
+- Full Language Mode
 
-  PSSDIAG does call .NET APIs in some cases and it does require `FullLanguage` constrained language mode. This is on by default.
+  PSSDIAG requires `FullLanguage` language mode. This mode is on by default.
 
    ```
    $ExecutionContext.SessionState.LanguageMode
    ```
-
-  To enable that 
+  If you get an error like this: `Method invocation is supported only on core types in this language mode` you need to enable FullLanguage mode
 
    ```
    $ExecutionContext.SessionState.LanguageMode = "FullLanguage"
    ```
+   For more information see [about_Language_Modes](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_language_modes)  
 
 ## Steps to run 
 1. Locate your **Pssdiag** zip file.  If you do not have one, here are instructions on how to create one, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
