@@ -16,7 +16,7 @@
 
 - Constrained Language Mode
 
-  PSSDIAG does call .NET APIs in some case and it does require `FullLanguage` constrained language mode. This is on by default.
+  PSSDIAG does call .NET APIs in some cases and it does require `FullLanguage` constrained language mode. This is on by default.
 
    ```
    PS C:\> $ExecutionContext.SessionState.LanguageMode
