@@ -128,7 +128,7 @@ To avoid having to be logged on to the console when PSSDIAG runs, you can create
 * To configure PSSDIAG as a Service (restart every 1 hours and collect data continuously)
 
    ```Powershell
-   .\pssdiag.ps1 -R -L -E +00:01:00 -P C:\pssdiag\pssd
+   .\pssdiag.ps1 -R -L -E +01:00:00 -P C:\pssdiag\pssd
    .\pssdiag.ps1 start
    ```
   > NOTE
