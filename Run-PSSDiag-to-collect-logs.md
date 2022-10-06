@@ -100,7 +100,7 @@
 
 ## Advanced scenarios for running PSSDIAG
 
-PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/sql/tools/sqldiag-utility) which also ships with SQL Server. Therefore you can call PSSDIAG.ps1 or SQLDiag.exe interchangeably.
+PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/sql/tools/sqldiag-utility) which also ships with SQL Server. Therefore you can call PSSDIAG.ps1 or SQLDiag.exe interchangeably. Therefore you can find more information on all the scenarios on how to run PSSDAIG/SQLDIAG utility, in this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
 
 More advanced scenarios on running PSSDIAG
 
@@ -145,9 +145,18 @@ To avoid having to be logged on to the console when PSSDIAG runs, you can create
   ```Poweshell
   .pssdiag.ps1 -U
   ```
+#### Service account
+By default, PSSDIAG registers itself to run under the **LocalSystem** account. This account can be changed from the Services applet (services.msc) the same way you'd change the startup account for any service. Note, that PSSDIAG must be run with an account that is both a Windows Administrator on the server and a member of the sysadmin SQL role on the SQL Server instances being monitored. You can do one of the following:
+
+ * Add the LocalSystem account in the Sysadmin role
+
+   ```sql
+   ALTER SERVER ROLE sysadmin ADD member [NT AUTHORITY\SYSTEM]
+   ```
+ * Add a service account in the SQLDIAG service that already has Sysadmin privileges
 
 
-For more information on all these scenarios on how to run PSSDAIG/SQLDIAG utility, please review this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
+
 
 
 
