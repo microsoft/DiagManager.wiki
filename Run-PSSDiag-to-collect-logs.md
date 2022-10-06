@@ -143,7 +143,7 @@ To avoid having to be logged on to the console when PSSDIAG runs, you can create
 * To unregister the service
 
   ```Poweshell
-  .pssdiag.ps1 -U
+  .\pssdiag.ps1 -U
   ```
 #### Service account
 By default, PSSDIAG registers itself to run under the **LocalSystem** account. This account can be changed from the Services applet (services.msc) the same way you'd change the startup account for any service. Note, that PSSDIAG must be run with an account that is both a Windows Administrator on the server and a member of the sysadmin SQL role on the SQL Server instances being monitored. You can do one of the following:
