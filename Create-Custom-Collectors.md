@@ -19,7 +19,7 @@ At times, you need to create you own [custom collector](https://github.com/Micro
 	
        PingTest.cmd  &gt; &quot;%output_name%.TXT&quot; 2&gt;&amp;1
 	
-   It means this where %output_name% is the \output folder:
+   It means this where %output_name% is the name of the task that you are running and it will be appended to the file name:
 	
        PingTest.cmd >"%output_name%.TXT" 2>&1
 
