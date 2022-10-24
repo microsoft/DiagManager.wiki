@@ -105,7 +105,7 @@ At times, you need to create you own [custom collector](https://github.com/Micro
 
 You may have noticed variables used in the pssdiag.xml file. Here is a clarification to some of them:
 
-- **%output_name% **- the name of output file name which will be produced. This is in the format: SERVERNAME_GROUPNAME_TASKNAME_TIMEOFCOLLECTION. It is a good idea for you to append the name of the file extension you want to see. Here is an example of a file `LAPTOP1_SQL2016_HighCPU_perfstats_Startup.OUT`
-- **%output_path% **- the full destination path to where PSSDIAG writes the output log files. Commonly this is the ..\Output folder
-- **%sspath% **- the path to the discovered SQL Server instance against which PSSDIAG is being executed. This is the parent folder of \Log subfolder. For example: `C:\Program Files\Microsoft SQL Server\MSSQL15.MSSQLSERVER\MSSQL`
+- **%output_name%**- the name of output file name which will be produced. This is in the format: SERVERNAME_GROUPNAME_TASKNAME_TIMEOFCOLLECTION. It is a good idea for you to append the name of the file extension you want to see. Here is an example of a file `LAPTOP1_SQL2016_HighCPU_perfstats_Startup.OUT`
+- **%output_path%**- the full destination path to where PSSDIAG writes the output log files. Commonly this is the ..\Output folder
+- **%sspath%**- the path to the discovered SQL Server instance against which PSSDIAG is being executed. This is the parent folder of \Log subfolder. For example: `C:\Program Files\Microsoft SQL Server\MSSQL15.MSSQLSERVER\MSSQL`
 - **%appname%** - the name of the executable that started this collection. This will be "SQLDIAG"
