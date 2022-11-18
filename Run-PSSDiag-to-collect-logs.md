@@ -100,9 +100,11 @@
 
 ## Advanced scenarios for running PSSDIAG
 
-PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/sql/tools/sqldiag-utility) which also ships with SQL Server. Therefore you can call PSSDIAG.ps1 or SQLDiag.exe interchangeably. Therefore you can find more information on all the scenarios on how to run PSSDAIG/SQLDIAG utility, in this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
+PSSDIAG.cmd executes a utility called [SQLDiag.exe](https://docs.microsoft.com/sql/tools/sqldiag-utility) which also ships with SQL Server. Therefore you can call PSSDIAG.ps1 or SQLDiag.exe interchangeably. Therefore, you can find more information on all the scenarios on how to run PSSDAIG/SQLDIAG utility, in this [SQLDiag Utility article](https://docs.microsoft.com/sql/tools/sqldiag-utility)
 
-More advanced scenarios on running PSSDIAG
+**More advanced scenarios on running PSSDIAG**
+
+Note: PowerShell syntax requires that the parameter name and parameter value are separated with a space. The syntax is in the form `-Param pValue`. Thus you will notice in the examples: `-E +03:00:00` or `-N 2`, and so on.
 
 ### Schedule PSSDIAG to start or stop at specific times
 
