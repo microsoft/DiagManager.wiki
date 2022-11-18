@@ -121,6 +121,19 @@ More advanced scenarios on running PSSDIAG
    ```Powershell
    .\pssdiag.ps1 -E +03:00:00 -L -Q
    ```
+
+### Configure PSSDIAG to collect data in a non-default folder (output_0000x)
+
+   ```Powershell
+   .\pssdiag.ps1 -N 2
+   ```
+-N output_folder_management_option
+Configures to either overwrite or rename the \output folder when it starts up. Available options:
+
+1 = Overwrites the output folder (default)
+
+2 = When SQLdiag starts up, it renames the output folder to output_00001, output_00002, and so on. After renaming the current output folder, SQLdiag writes output to the default \output folder.
+
 ### Configure PSSDIAG as a Service
 
 To avoid having to be logged on to the console when PSSDIAG runs, you can create a service. The you use the -R switch in combination with the other required switches to create/register the service. Once registered, you will see a new service in the Services applet called `SQLDIAG`. 
