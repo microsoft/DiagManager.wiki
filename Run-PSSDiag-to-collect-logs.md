@@ -35,7 +35,7 @@
 
    The folder must meet the following requirements:
     - SQL Server startup/service account has Full Control permission of this folder.
-    - The drive should be fast performing and NOT a network-mapped drive. Preferably a dedicated drive, different from the where databases reside
+    - The drive should be fast performing and NOT a network-mapped drive or a network share. Preferably a dedicated drive, different from the where databases reside
     - The drive has sufficient disk space for the PSSDIAG data (run PSSDIAG for 1 minute to estimate how much output data is generated)
 
 
