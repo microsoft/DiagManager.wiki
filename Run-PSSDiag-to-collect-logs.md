@@ -178,7 +178,7 @@ By default, PSSDIAG registers itself to run under the **LocalSystem** account. T
 
 ## Alternative PSSDIAG data collection
 
-If for some reason you have issues with running Pssdiag.cmd and the corresponding SQLDiag.exe, the tool offers an alternative way to gather most of the needed logs, assuming PSSDIAG was configured it for a **single **instance.
+If for some reason you have issues with running Pssdiag.ps1 or the corresponding SQLDiag.exe, the PSSDIAG Config Manager tool offers an alternative way to gather most of the needed logs, assuming PSSDIAG was configured it for a **single **instance.
 When you configure PSSDIAG to collect data from a single instance (Instance Name is not "*" but a specific name), the pssdiag zip file will contain two additional files: ManualStart.txt and ManualStop.txt
 
 ### ManualStart.txt and ManualStop.txt
