@@ -178,10 +178,30 @@ By default, PSSDIAG registers itself to run under the **LocalSystem** account. T
 
 ## Alternative PSSDIAG data collection
 
-If for some reason you have issues with running Pssdiag.ps1 or the corresponding SQLDiag.exe, the PSSDIAG Config Manager tool offers an alternative way to gather most of the needed logs, assuming PSSDIAG was configured it for a **single** instance.
-When you configure PSSDIAG to collect data from a single instance (Instance Name is not "*" but a specific name), the pssdiag zip file will contain two additional files: ManualStart.txt and ManualStop.txt
+If for some reason you have issues with running Pssdiag.ps1 or the corresponding SQLDiag.exe, you have 2 alternatives to run the tool.
+
+1. You can call SQLDiag.exe directly
+2. You can use the ManualStart and ManualStop batch files
+
+### Call SQLDiag.exe directly
+
+As mentioned earlier, PSSDIAG facilitates building the command and the configuration files to execute SQLDiag.exe that is installed with SQL Server. If you have an issue with running PowerShell, you can use a command similar to this to invoke SQLDiag.exe. Keep in mind that you may have to adjust the folder name depending on the version of SQL Server installed on your computer (e.g \140\Tools is for SQL Server 2017, \150 is for version 2019 and so on)
+
+```batch
+C:\Program Files\Microsoft SQL Server\140\Tools\Binn\sqldiag.exe /Ipssdiag.xml /Ooutput /PC:\temp\pssd /N1 /C0
+```
+
+Here is a snippet of what PSSDIAG actually does:
+
+![image](https://user-images.githubusercontent.com/23519517/214652152-7476c797-8523-4125-804d-a6bb0fe3c04d.png)
+
+
 
 ### ManualStart.txt and ManualStop.txt
+
+The PSSDIAG Config Manager tool offers an alternative way to gather most of the needed logs, assuming PSSDIAG was configured for a **single** instance.
+When you configure PSSDIAG to collect data from a single instance (Instance Name is not "*" but a specific name), the PSSD.zip file will contain two additional files: ManualStart.txt and ManualStop.txt
+
 
 These files are to be used in cases where execution of PSSDIAG does not work for some reason. It allows you to manually collect some base information.
 This includes Perfmon, Perfstat scripts and some other configuration information for the instance (sp_configure, sys.databses, etc) without having to rely on SQLDiag.exe collector. The script is meaningful to use only in cases where you configured log collection for a single instance. This will allow SQLCMD.EXE to connect to the correct instance and run the data collection. If you configured your instances with "*" , meaning all instances, this method of log collection will not work.
