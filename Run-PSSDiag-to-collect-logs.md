@@ -28,7 +28,7 @@
    ```
    For more information see [about_Language_Modes](https://docs.microsoft.com/powershell/module/microsoft.powershell.core/about/about_language_modes)  
 
-## Steps to run 
+## How to run PSSDIAG
 1. Locate your **Pssdiag** zip file.  If you do not have one, here are instructions on how to create one, see [Creating PSSDIAG Package](https://github.com/microsoft/DiagManager/wiki/Creating-PSSDiag-Package)
 1. Copy the .zip to the machine where SQL Server is running or the active node if it's a cluster.
 1. Extract the contents of the .zip file to a folder (for example in `D:\pssd`)
@@ -67,6 +67,9 @@
 
 1. Wait for **Pssdiag** to completely initialize. You will see a message: `SQLDIAG Collection started. Press Ctrl+C to stop.` once this has happened
 1. Re-create the problem that you want to trace
+
+## How to Stop PSSDIAG
+
 1. To stop PSSDIAG, press Ctrl+C **once** and wait for it to completely shutdown.  
 
 1. You will see messages like this:
@@ -170,8 +173,19 @@ By default, PSSDIAG registers itself to run under the **LocalSystem** account. T
    ```
  * Add a service account in the SQLDIAG service that already has Sysadmin privileges
 
+## Advanced scenario to stop PSSDIAG
 
+PSSDIAG will shut down automatically whenever it finds a file named sqldiag.stop in the utility's \Output folder. This can be useful for situations when you want to programmatically shut down PSSDIAG after some event occurs, but you do not know in advance the time that this event will occur. The contents of the sqldiag.stop file are irrelevant. One option is to use a command like the following in a batch file to create a file:
 
+```batch
+ECHO abc > F:\PSSDIAG\Output\sqldiag.stop
+```
+
+Or from PowerShell
+
+```PowerShell
+Set-Content -Value "stop please" -Path "G:\pssdiag\output\sqldiag.stop"
+```
 
 
 
