@@ -150,8 +150,8 @@ To avoid having to be logged on to the console when PSSDIAG runs, you can create
    .\pssdiag.ps1 start
    ```
   > NOTE
-  > Make sure to use the **-P** parameter and the folder it points to is the same folder where the PSSDIAG files reside (pssdiag.xml, pssdiag.ps1, etc.)
-  > The requirement to use -P parameter will be removed in future versions
+  > You can use the **-P** parameter and the folder it points to is the same folder where the PSSDIAG files reside (pssdiag.xml, pssdiag.ps1, etc.) 
+  > but this is no longer a requirement after version 16.22.11.11
 
 * To stop the service
    
