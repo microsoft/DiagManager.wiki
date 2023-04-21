@@ -7,7 +7,7 @@ To locate the log:
    C:\> cd %temp%/DiagManager
    ```
 
-1. Open the file DiagManagerX.log, where X is a number
+1. Open the file **DiagManagerX.log**, where X is a number
 
    ```Command Prompt
    C:\Users\MyUser\AppData\Local\Temp\DiagManager> notepad DiagManager1.log
