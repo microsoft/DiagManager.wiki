@@ -5,5 +5,6 @@
 * [[Run-PSSDiag-on-a-Failover-Clustered-Instance]] 
 * [Create your own custom collectors](https://github.com/microsoft/DiagManager/wiki/Create-Custom-Collectors)
 * [[Settings]]
+* [[App Log]]
 * [[Frequently Asked Questions]]
 * [[Known Issues]]
