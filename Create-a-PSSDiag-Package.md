@@ -1,3 +1,4 @@
+If you have not done so already, follow [[Install-PSSDIAG]] to get the Pssdiag Configuration Manager
 
 Creating a pssdiag package means that you use the Pssdiag/SqlDiag Configuration Manager to configure necessary collectors and package a zip file. Then you extract this zip file on a SQL Server machine to collect troubleshooting data to help address SQL Server issues. Creating a pssdiag package involves the following:
 
