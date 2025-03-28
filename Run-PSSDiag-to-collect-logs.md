@@ -175,7 +175,7 @@ By default, PSSDIAG registers itself to run under the **LocalSystem** account. T
 
 ## Advanced scenario to stop PSSDIAG
 
-PSSDIAG will shut down automatically whenever it finds a file named sqldiag.stop in the utility's \Output folder. This can be useful for situations when you want to programmatically shut down PSSDIAG after some event occurs, but you do not know in advance the time that this event will occur. The contents of the sqldiag.stop file are irrelevant. One option is to use a command like the following in a batch file to create a file:
+PSSDIAG will shut down automatically whenever it finds a file named **sqldiag.stop** in the utility's \Output folder. This can be useful for situations when you want to programmatically shut down PSSDIAG after some event occurs, but you do not know in advance the time that this event will occur. The contents of the sqldiag.stop file are irrelevant. One option is to use a command like the following in a batch file to create a file:
 
 ```batch
 ECHO abc > F:\PSSDIAG\Output\sqldiag.stop
