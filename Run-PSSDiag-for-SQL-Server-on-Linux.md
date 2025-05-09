@@ -1,3 +1,4 @@
+
 This is the Linux edition of PSSDiag, designed to gather diagnostic data from SQL Server running on Linux systems.
 
 ## Supported Deployments
@@ -220,10 +221,15 @@ however, If you have multiple instances running on the **same machine**, whether
 - To collect data from all instances, both host and container instances, use the default settings `COLLECT_HOST_SQL_INSTANCE=YES` and `COLLECT_CONTAINER=ALL`
 
 ## Downloading and Executing PSSDiag 
-### Downloading PSSDiag
+
+### Downloading PSSDiag for Linux
 - Navigate to releases using the following link https://github.com/microsoft/DiagManager/releases?q=Linux&expanded=true 
 - Expand Assests section
-- Download `pssdiag_<version>.tar` 
+- Download `pssdiag_<version>.tar`. For example:
+
+  ```bash
+  curl -O https://github.com/microsoft/DiagManager/releases/download/20250301/pssdiag_linux<version>.tar
+  ```
 
 
 ### Preparing PSSDiag for Execution   
