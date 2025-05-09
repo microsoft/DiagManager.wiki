@@ -228,21 +228,21 @@ however, If you have multiple instances running on the **same machine**, whether
 - Download `pssdiag_<version>.tar`. For example:
 
   ```bash
-  curl -O https://github.com/microsoft/DiagManager/releases/download/20250301/pssdiag_linux<version>.tar
+  wget https://github.com/microsoft/DiagManager/releases/download/20250301/pssdiag_linux<version>.tar
   ```
 
 
 ### Preparing PSSDiag for Execution   
-1. you will need to copy `pssdiag_<version>.tar` into folder
+1. Copy `pssdiag_<version>.tar` into folder
 
-	**Note:** if you are capturing extended events the folder hierarchy needs r+x on the whole structure, Different Linux distributions do not allow x permissions on /home/user folder. for example run pssdiag from /tmp or /var/tmp folders
+	**Note:** if you are capturing extended events the folder hierarchy needs r+x on the whole structure, Different Linux distributions do not allow x permissions on /home/user folder. For example, run pssdiag from /tmp or /var/tmp folders
 	
 	```bash
 	drwxr-xr-x    2 root root    6 Aug  4 15:31 pssdiag
 	```
 	
-2. extract the content to /tmp/pssdiag using `tar -xvf pssdiag_<version>.tar -C /`
-3. Make sure all *.sh has x attribute, if needed run `chmod a+x *.sh`
+2. Extract the content to /tmp/pssdiag using `tar -xvf pssdiag_<version>.tar -C /`
+3. Make sure all *.sh files have the `x` attribute, if needed run `chmod a+x *.sh`
 
 ### Starting PSSDiag
 
