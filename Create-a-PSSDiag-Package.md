@@ -46,4 +46,4 @@ Click on Save button at top left. A diaglog will prompt you where you should sav
 
 **7. Run the package**
 
-Now you can ship this .zip file to be extracted on the machine which has the SQL Server instance installed from which you want to capture data. See [Running Pssdiag](Running Pssdiag) for more information.
+Now you can ship this .zip file to be extracted on the machine which has the SQL Server instance installed from which you want to capture data. See [Run PSSDIAG on a SQL Server instance](https://github.com/microsoft/DiagManager/wiki/Run-PSSDiag-to-collect-logs) for more information.
