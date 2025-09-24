@@ -1,4 +1,3 @@
-# PSSDiag for SQL Server Linux
 This utility was created by Microsoft engineers to assist with diagnostic log collection when you are troubleshooting problems in Microsoft SQL Server.
 This utility is a collection of shell scripts as well as TSQL scripts that collect various data points of interest for a troubleshooting scenario.
 As you can imagine there are various pre-requisites to be able to perform this data collection in a reliable manner.
